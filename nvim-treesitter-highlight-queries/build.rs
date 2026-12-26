@@ -80,6 +80,7 @@ const INCLUDED_NVIM_TREESITTER_LANGUAGES: &[&str] = &[
     "jj description",
     "glsl",
     "wit",
+    "nickel",
 ];
 
 const MISSING_NVIM_HIGHLIGHTS: &[&str] = &[

@@ -63,6 +63,7 @@ pub fn languages() -> HashMap<String, Language> {
         ("lua", lua()),
         ("markdown", markdown()),
         ("nix", nix()),
+        ("nickel", nickel()),
         ("ocaml", ocaml()),
         ("ocaml_interface", ocaml_interface()),
         ("odin", odin()),
@@ -994,6 +995,25 @@ fn nix() -> Language {
             "python",
             "rust",
         ]),
+        ..Language::new()
+    }
+}
+
+fn nickel() -> Language {
+    Language {
+        extensions: to_vec(&["ncl"]),
+        formatter: Some(Command::new("nickel", &["format"])),
+        lsp_command: Some(LspCommand {
+            command: Command::new("nls", &[]),
+            ..LspCommand::default()
+        }),
+        lsp_language_id: Some(LanguageId::new("nickel")),
+        tree_sitter_grammar_config: Some(GrammarConfig {
+            id: "nickel".to_string(),
+            kind: GrammarConfigKind::CargoLinked(CargoLinkedTreesitterLanguage::Nickel),
+        }),
+        line_comment_prefix: Some("#".to_string()),
+        block_comment_affixes: Some(("/*".to_string(), "*/".to_string())),
         ..Language::new()
     }
 }
