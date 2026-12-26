@@ -86,6 +86,7 @@ tree-sitter-php = "0.24.2"
 tree-sitter-gherkin = { git = "https://github.com/binhtddev/tree-sitter-gherkin", rev = "6bd665dd7d4159c63c0b7a9f69d784f3315328c1" }
 tree-sitter-java = "0.23.5"
 tree-sitter-wit = "0.2.0"
+tree-sitter-nickel = "0.6.0"
 
 [dev-dependencies]
 quickcheck.workspace = true

@@ -136,6 +136,7 @@ pub enum CargoLinkedTreesitterLanguage {
     Php,
     Gherkin,
     Wit,
+    Nickel,
 }
 
 impl CargoLinkedTreesitterLanguage {
@@ -215,6 +216,7 @@ impl CargoLinkedTreesitterLanguage {
             CargoLinkedTreesitterLanguage::Gherkin => tree_sitter_gherkin::LANGUAGE.into(),
             CargoLinkedTreesitterLanguage::Java => tree_sitter_java::LANGUAGE.into(),
             CargoLinkedTreesitterLanguage::Wit => tree_sitter_wit::language(),
+            CargoLinkedTreesitterLanguage::Nickel => tree_sitter_nickel::LANGUAGE.into(),
         }
     }
 
@@ -308,6 +310,7 @@ impl CargoLinkedTreesitterLanguage {
             }
             CargoLinkedTreesitterLanguage::Java => Some(tree_sitter_java::HIGHLIGHTS_QUERY),
             CargoLinkedTreesitterLanguage::Wit => Some(tree_sitter_wit::HIGHLIGHTS_QUERY),
+            CargoLinkedTreesitterLanguage::Nickel => Some(tree_sitter_nickel::HIGHLIGHTS_QUERY),
         }
     }
 }
